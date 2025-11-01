@@ -1,11 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import ProductCard from './ProductCard';
 import vanillaCandle from '@/assets/candle-vanilla.jpg';
 import lavenderCandle from '@/assets/candle-lavender.jpg';
 import cinnamonCandle from '@/assets/candle-cinnamon.jpg';
 
 const FeaturedProducts = () => {
+  const navigate = useNavigate();
   const featuredProducts = [
     {
       id: '1',
@@ -53,30 +55,30 @@ const FeaturedProducts = () => {
   ];
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section className="py-12 sm:py-16 md:py-20 bg-background">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-warm-glow/50 text-cozy-brown px-4 py-2 rounded-full mb-6 backdrop-blur-sm border border-border/50">
-            <Sparkles className="w-4 h-4 text-luxury-gold animate-pulse" />
-            <span className="text-sm font-medium">Customer Favorites</span>
+        <div className="text-center mb-10 sm:mb-12 md:mb-16">
+          <div className="inline-flex items-center gap-2 bg-warm-glow/50 text-cozy-brown px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-4 sm:mb-6 backdrop-blur-sm border border-border/50">
+            <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-luxury-gold animate-pulse" />
+            <span className="text-xs sm:text-sm font-medium">Customer Favorites</span>
           </div>
           
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 px-4 sm:px-0">
             <span className="bg-gradient-warm bg-clip-text text-transparent">
               Featured
             </span>{' '}
             <span className="text-foreground">Collection</span>
           </h2>
           
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed px-4 sm:px-6">
             Discover our most loved candles, each carefully crafted with premium ingredients 
             and designed to transform your space into a sanctuary.
           </p>
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
           {featuredProducts.map((product, index) => (
             <div 
               key={product.id} 
@@ -89,19 +91,20 @@ const FeaturedProducts = () => {
         </div>
 
         {/* View All Button */}
-        <div className="text-center">
+        <div className="text-center px-4 sm:px-0">
           <Button 
             variant="hero" 
             size="lg"
-            className="group"
+            className="group w-full sm:w-auto"
+            onClick={() => navigate('/shop')}
           >
             View All Products
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
 
         {/* Feature Highlights */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-12 sm:mt-16 md:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
           {[
             {
               title: 'Natural Ingredients',
@@ -121,12 +124,12 @@ const FeaturedProducts = () => {
           ].map((feature, index) => (
             <div 
               key={feature.title}
-              className="text-center p-6 rounded-lg bg-card border border-border hover:shadow-card transition-all duration-300 hover:-translate-y-1 animate-warm-fade-in"
+              className="text-center p-4 sm:p-6 rounded-lg bg-card border border-border hover:shadow-card transition-all duration-300 hover:-translate-y-1 animate-warm-fade-in"
               style={{ animationDelay: `${(index + 3) * 0.1}s` }}
             >
-              <div className="text-4xl mb-4">{feature.icon}</div>
-              <h3 className="text-lg font-semibold mb-2 text-foreground">{feature.title}</h3>
-              <p className="text-muted-foreground">{feature.description}</p>
+              <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">{feature.icon}</div>
+              <h3 className="text-base sm:text-lg font-semibold mb-2 text-foreground">{feature.title}</h3>
+              <p className="text-sm sm:text-base text-muted-foreground">{feature.description}</p>
             </div>
           ))}
         </div>

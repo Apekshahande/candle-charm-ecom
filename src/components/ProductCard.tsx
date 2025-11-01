@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Heart, ShoppingCart, Star, Flame, Eye } from 'lucide-react';
 import { useShoppingCart } from '@/hooks/useShoppingCart';
+import { useWishlist } from '@/hooks/useWishlist';
 import { toast } from '@/hooks/use-toast';
 
 interface ProductCardProps {
@@ -38,8 +39,9 @@ const ProductCard = ({
   description
 }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
-  const [isFavorited, setIsFavorited] = useState(false);
   const { addItem } = useShoppingCart();
+  const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlist();
+  const isFavorited = isInWishlist(id);
 
   const handleAddToCart = () => {
     addItem({
@@ -58,11 +60,26 @@ const ProductCard = ({
   };
 
   const handleToggleFavorite = () => {
-    setIsFavorited(!isFavorited);
-    toast({
-      title: isFavorited ? "Removed from wishlist" : "Added to wishlist",
-      description: `${name} has been ${isFavorited ? 'removed from' : 'added to'} your wishlist.`,
-    });
+    if (isFavorited) {
+      removeFromWishlist(id);
+      toast({
+        title: "Removed from wishlist",
+        description: `${name} has been removed from your wishlist.`,
+      });
+    } else {
+      addToWishlist({
+        id,
+        name,
+        price,
+        image,
+        scent,
+        size,
+      });
+      toast({
+        title: "Added to wishlist",
+        description: `${name} has been added to your wishlist.`,
+      });
+    }
   };
 
   const discountPercentage = originalPrice 
@@ -108,55 +125,55 @@ const ProductCard = ({
         <img
           src={image}
           alt={`${name} - ${scent} scented candle`}
-          className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-48 sm:h-56 md:h-64 object-cover transition-transform duration-500 group-hover:scale-105"
         />
         
-        {/* Hover Overlay with Actions */}
-        <div className={`absolute inset-0 bg-black/40 backdrop-blur-[1px] flex items-center justify-center gap-2 transition-opacity duration-300 ${
+        {/* Hover Overlay with Actions - Hidden on mobile, shown on hover for desktop */}
+        <div className={`absolute inset-0 bg-black/40 backdrop-blur-[1px] items-center justify-center gap-2 transition-opacity duration-300 hidden sm:flex ${
           isHovered ? 'opacity-100' : 'opacity-0'
         }`}>
-          <Button variant="secondary" size="sm" className="bg-background/90 hover:bg-background">
-            <Eye className="w-4 h-4 mr-2" />
+          <Button variant="secondary" size="sm" className="bg-background/90 hover:bg-background text-xs sm:text-sm">
+            <Eye className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
             Quick View
           </Button>
-          <Button variant="cart" size="sm" onClick={handleAddToCart}>
-            <ShoppingCart className="w-4 h-4 mr-2" />
-            Add to Cart
+          <Button variant="cart" size="sm" onClick={handleAddToCart} className="text-xs sm:text-sm">
+            <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+            Add
           </Button>
         </div>
       </div>
 
-      <CardContent className="p-4">
+      <CardContent className="p-3 sm:p-4">
         {/* Product Info */}
-        <div className="mb-3">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-muted-foreground font-medium">{scent}</span>
+        <div className="mb-2 sm:mb-3">
+          <div className="flex items-center justify-between mb-1 sm:mb-2">
+            <span className="text-xs sm:text-sm text-muted-foreground font-medium">{scent}</span>
             <div className="flex items-center gap-1">
               <Flame className="w-3 h-3 text-candle-flame" />
               <span className="text-xs text-muted-foreground">{burnTime}</span>
             </div>
           </div>
           
-          <h3 className="font-semibold text-lg text-foreground mb-1 group-hover:text-primary transition-colors">
+          <h3 className="font-semibold text-base sm:text-lg text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">
             {name}
           </h3>
           
-          <p className="text-sm text-muted-foreground mb-2">{size}</p>
+          <p className="text-xs sm:text-sm text-muted-foreground mb-1 sm:mb-2">{size}</p>
           
           {description && (
-            <p className="text-sm text-muted-foreground leading-relaxed mb-3 line-clamp-2">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-2 sm:mb-3 line-clamp-2">
               {description}
             </p>
           )}
         </div>
 
         {/* Rating */}
-        <div className="flex items-center gap-2 mb-3">
+        <div className="flex items-center gap-1 sm:gap-2 mb-2 sm:mb-3">
           <div className="flex items-center">
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
-                className={`w-4 h-4 ${
+                className={`w-3 h-3 sm:w-4 sm:h-4 ${
                   i < Math.floor(rating)
                     ? 'fill-candle-flame text-candle-flame'
                     : 'text-muted-foreground/50'
@@ -164,31 +181,32 @@ const ProductCard = ({
               />
             ))}
           </div>
-          <span className="text-sm text-muted-foreground">
-            {rating} ({reviews} reviews)
+          <span className="text-xs sm:text-sm text-muted-foreground">
+            {rating} ({reviews})
           </span>
         </div>
 
         {/* Price and Actions */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-foreground">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <span className="text-lg sm:text-xl font-bold text-foreground">
               ${price.toFixed(2)}
             </span>
             {originalPrice && (
-              <span className="text-sm text-muted-foreground line-through">
+              <span className="text-xs sm:text-sm text-muted-foreground line-through">
                 ${originalPrice.toFixed(2)}
               </span>
             )}
           </div>
           
+          {/* Mobile: Always visible, Desktop: Show on hover */}
           <Button 
             variant="outline" 
             size="sm" 
             onClick={handleAddToCart}
-            className="opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-warm-glow/30 hover:border-primary"
+            className="sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-warm-glow/30 hover:border-primary"
           >
-            <ShoppingCart className="w-4 h-4" />
+            <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>
         </div>
       </CardContent>
