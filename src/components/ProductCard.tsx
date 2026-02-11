@@ -88,29 +88,17 @@ const ProductCard = ({
 
   return (
     <Card 
-      className="group relative overflow-hidden bg-gradient-card border-border hover:shadow-warm transition-all duration-300 hover:-translate-y-1"
+      className="group relative overflow-hidden bg-card border-border/30 hover:shadow-warm transition-all duration-300 hover:-translate-y-1 rounded-2xl"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Badges */}
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
-        {isNew && (
-          <Badge variant="default" className="bg-candle-flame text-primary-foreground font-medium">
-            New
-          </Badge>
-        )}
-        {isSale && discountPercentage > 0 && (
-          <Badge variant="destructive" className="font-medium">
-            -{discountPercentage}%
-          </Badge>
-        )}
-      </div>
+      {/* Badges - Removed for cleaner look */}
 
       {/* Favorite Button */}
       <Button
         variant="ghost"
         size="icon"
-        className="absolute top-3 right-3 z-10 bg-background/80 backdrop-blur-sm hover:bg-background/90 opacity-0 group-hover:opacity-100 transition-all duration-300"
+        className="absolute top-3 right-3 z-10 bg-background/80 backdrop-blur-sm hover:bg-background/90 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-full"
         onClick={handleToggleFavorite}
       >
         <Heart 
@@ -121,12 +109,24 @@ const ProductCard = ({
       </Button>
 
       {/* Product Image */}
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden bg-gradient-to-br from-warm-glow to-background rounded-t-2xl">
         <img
           src={image}
           alt={`${name} - ${scent} scented candle`}
           className="w-full h-48 sm:h-56 md:h-64 object-cover transition-transform duration-500 group-hover:scale-105"
         />
+        
+        {/* Text Overlay on Image - Canymix Style */}
+        <div className="absolute inset-0 flex items-center justify-center p-4">
+          <div className="text-center max-w-[200px]">
+            <h3 className="text-primary text-2xl sm:text-3xl md:text-4xl font-light mb-2 leading-tight tracking-wide">
+              {name.toUpperCase()}
+            </h3>
+            <p className="text-primary text-xs sm:text-sm font-light opacity-90 leading-relaxed">
+              {description}
+            </p>
+          </div>
+        </div>
         
         {/* Hover Overlay with Actions - Hidden on mobile, shown on hover for desktop */}
         <div className={`absolute inset-0 bg-black/40 backdrop-blur-[1px] items-center justify-center gap-2 transition-opacity duration-300 hidden sm:flex ${
@@ -143,68 +143,28 @@ const ProductCard = ({
         </div>
       </div>
 
-      <CardContent className="p-3 sm:p-4">
-        {/* Product Info */}
-        <div className="mb-2 sm:mb-3">
-          <div className="flex items-center justify-between mb-1 sm:mb-2">
-            <span className="text-xs sm:text-sm text-muted-foreground font-medium">{scent}</span>
-            <div className="flex items-center gap-1">
-              <Flame className="w-3 h-3 text-candle-flame" />
-              <span className="text-xs text-muted-foreground">{burnTime}</span>
-            </div>
-          </div>
+      <CardContent className="p-4 sm:p-5">
+        {/* Product Info - Simplified */}
+        <div className="mb-3">
+          <p className="text-xs sm:text-sm text-muted-foreground mb-1 font-light">{scent}</p>
           
-          <h3 className="font-semibold text-base sm:text-lg text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">
+          <h3 className="font-light text-base sm:text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
             {name}
           </h3>
-          
-          <p className="text-xs sm:text-sm text-muted-foreground mb-1 sm:mb-2">{size}</p>
-          
-          {description && (
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-2 sm:mb-3 line-clamp-2">
-              {description}
-            </p>
-          )}
         </div>
 
-        {/* Rating */}
-        <div className="flex items-center gap-1 sm:gap-2 mb-2 sm:mb-3">
-          <div className="flex items-center">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                className={`w-3 h-3 sm:w-4 sm:h-4 ${
-                  i < Math.floor(rating)
-                    ? 'fill-candle-flame text-candle-flame'
-                    : 'text-muted-foreground/50'
-                }`}
-              />
-            ))}
-          </div>
-          <span className="text-xs sm:text-sm text-muted-foreground">
-            {rating} ({reviews})
-          </span>
-        </div>
-
-        {/* Price and Actions */}
+        {/* Price - Simplified */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1 sm:gap-2">
-            <span className="text-lg sm:text-xl font-bold text-foreground">
-              ${price.toFixed(2)}
-            </span>
-            {originalPrice && (
-              <span className="text-xs sm:text-sm text-muted-foreground line-through">
-                ${originalPrice.toFixed(2)}
-              </span>
-            )}
-          </div>
+          <span className="text-lg sm:text-xl font-light text-foreground">
+            ${price.toFixed(2)}
+          </span>
           
-          {/* Mobile: Always visible, Desktop: Show on hover */}
+          {/* Add to Cart Button */}
           <Button 
             variant="outline" 
             size="sm" 
             onClick={handleAddToCart}
-            className="sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-warm-glow/30 hover:border-primary"
+            className="rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300 border-border"
           >
             <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>

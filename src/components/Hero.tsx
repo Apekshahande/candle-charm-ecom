@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import heroImage from '@/assets/hero-candles.jpg';
+import botanicalLeaf from '@/assets/botanical-leaf.svg';
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -12,9 +13,17 @@ const Hero = () => {
         <img
           src={heroImage}
           alt="Luxury candles with warm ambient lighting"
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-background/40" />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/80 to-warm-glow/40" />
+      </div>
+
+      {/* Botanical Leaf Decorations */}
+      <div className="absolute top-10 left-8 w-24 h-36 opacity-40 hidden md:block z-10 pointer-events-none">
+        <img src={botanicalLeaf} alt="" className="w-full h-full" />
+      </div>
+      <div className="absolute bottom-20 right-12 w-20 h-30 opacity-30 hidden md:block z-10 pointer-events-none transform rotate-45">
+        <img src={botanicalLeaf} alt="" className="w-full h-full" />
       </div>
 
       {/* Floating Particles - Hidden on mobile for performance */}
@@ -35,18 +44,17 @@ const Hero = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight animate-warm-fade-in px-4 sm:px-0">
-            <span className="bg-gradient-warm bg-clip-text text-transparent">
-              Illuminate
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-4 sm:mb-6 leading-tight animate-warm-fade-in px-4 sm:px-0 tracking-wide">
+            <span className="bg-gradient-warm bg-clip-text text-transparent font-normal">
+              Make The Holidays
             </span>
             <br />
-            <span className="text-foreground">Your Space</span>
+            <span className="text-foreground font-light">A Little Extra.</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed animate-warm-fade-in px-4 sm:px-6">
-            Discover our collection of artisan candles crafted with natural soy wax, 
-            premium fragrances, and sustainable materials for the perfect ambiance.
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed animate-warm-fade-in px-4 sm:px-6 font-light">
+            Spread the joy and those a little magic.
           </p>
 
           {/* CTA Buttons */}
@@ -54,34 +62,15 @@ const Hero = () => {
             <Button 
               variant="hero" 
               size="xl"
-              className="group w-full sm:w-auto"
+              className="group w-full sm:w-auto rounded-full bg-gradient-warm hover:shadow-warm transition-all"
               onClick={() => navigate('/shop')}
             >
-              Shop Collection
+              Shop Now
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button 
-              variant="outline" 
-              size="xl"
-              className="border-border hover:bg-warm-glow/30 hover:border-primary w-full sm:w-auto"
-              onClick={() => navigate('/about')}
-            >
-              Learn Our Story
             </Button>
           </div>
 
-          {/* Feature Pills */}
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm animate-warm-fade-in px-4 sm:px-0">
-            {['100% Natural Soy Wax', 'Hand-Poured', 'Long-Lasting Burn', 'Eco-Friendly'].map((feature, index) => (
-              <span 
-                key={feature}
-                className="bg-card/80 backdrop-blur-sm border border-border/50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-muted-foreground hover:bg-warm-glow/40 hover:text-foreground transition-all cursor-default"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {feature}
-              </span>
-            ))}
-          </div>
+          {/* Feature Pills - Removed for cleaner look */}
         </div>
       </div>
 

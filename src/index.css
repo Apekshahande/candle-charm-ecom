@@ -6,54 +6,54 @@
 
 @layer base {
   :root {
-    /* Warm candle-inspired color palette */
-    --background: 35 30% 97%;
-    --foreground: 25 25% 15%;
+    /* Soft coral/pink inspired color palette - Canymix theme */
+    --background: 15 30% 96%;
+    --foreground: 15 20% 25%;
 
-    --card: 35 35% 95%;
-    --card-foreground: 25 25% 15%;
+    --card: 15 25% 94%;
+    --card-foreground: 15 20% 25%;
 
-    --popover: 35 35% 95%;
-    --popover-foreground: 25 25% 15%;
+    --popover: 15 25% 94%;
+    --popover-foreground: 15 20% 25%;
 
-    /* Rich amber primary */
-    --primary: 35 85% 45%;
-    --primary-foreground: 35 15% 95%;
-    --primary-glow: 35 90% 55%;
+    /* Soft coral primary */
+    --primary: 10 70% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 10 75% 70%;
 
     /* Warm cream secondary */
-    --secondary: 35 40% 88%;
-    --secondary-foreground: 25 30% 20%;
+    --secondary: 20 30% 88%;
+    --secondary-foreground: 15 25% 30%;
 
     /* Soft muted tones */
-    --muted: 35 25% 90%;
-    --muted-foreground: 25 15% 45%;
+    --muted: 15 20% 90%;
+    --muted-foreground: 15 15% 50%;
 
     /* Warm accent */
-    --accent: 25 60% 75%;
-    --accent-foreground: 25 30% 20%;
+    --accent: 15 50% 80%;
+    --accent-foreground: 15 25% 30%;
 
     --destructive: 0 75% 55%;
-    --destructive-foreground: 35 15% 95%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 35 20% 85%;
-    --input: 35 25% 92%;
-    --ring: 35 85% 45%;
+    --border: 15 20% 88%;
+    --input: 15 20% 92%;
+    --ring: 10 70% 65%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    /* Custom candle-themed colors */
-    --candle-flame: 25 95% 60%;
-    --candle-wax: 45 40% 90%;
-    --candle-wick: 25 15% 25%;
-    --warm-glow: 35 80% 85%;
-    --luxury-gold: 45 90% 55%;
-    --cozy-brown: 25 40% 35%;
+    /* Custom candle-themed colors - Canymix palette */
+    --candle-flame: 25 85% 70%;
+    --candle-wax: 20 30% 92%;
+    --candle-wick: 15 20% 30%;
+    --warm-glow: 10 60% 85%;
+    --luxury-gold: 35 75% 60%;
+    --cozy-brown: 15 30% 40%;
 
-    /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--candle-flame)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(var(--warm-glow)));
-    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--warm-glow) / 0.3));
+    /* Gradients - Soft coral/pink theme */
+    --gradient-warm: linear-gradient(135deg, hsl(10, 70%, 65%), hsl(25, 85%, 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(15, 30%, 96%), hsl(10, 60%, 85%));
+    --gradient-card: linear-gradient(145deg, hsl(15, 25%, 94%), hsl(10, 60%, 85%, 0.3));
 
     /* Shadows */
     --shadow-warm: 0 10px 30px -10px hsl(var(--primary) / 0.3);
