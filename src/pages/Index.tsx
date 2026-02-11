@@ -1,7 +1,15 @@
-import HomePage from './HomePage';
+import Header from '@/components/Header';
+import DiamondGridHero from '@/components/DiamondGridHero';
+import FeaturedProducts from '@/components/FeaturedProducts';
 
 const Index = () => {
-  return <HomePage />;
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <DiamondGridHero />
+      <FeaturedProducts />
+    </div>
+  );
 };
 
 export default Index;

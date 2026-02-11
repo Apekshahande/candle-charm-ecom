@@ -84,6 +84,10 @@ export default {
         glow: "var(--shadow-glow)",
         card: "var(--shadow-card)",
       },
+      fontFamily: {
+        serif: ['"Cormorant Garamond"', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

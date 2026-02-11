@@ -40,16 +40,16 @@ const Header = () => {
   ];
 
   return (
-    <header className={`sticky top-0 z-50 bg-background/98 backdrop-blur-sm border-b transition-shadow duration-300 ${
-      isScrolled ? 'shadow-card border-border/50' : 'border-border/30'
+    <header className={`sticky top-0 z-50 bg-[#d4c5b0]/98 backdrop-blur-sm border-b transition-shadow duration-300 ${
+      isScrolled ? 'shadow-md border-[#a89377]/30' : 'border-[#a89377]/20'
     }`}>
       <div className="container mx-auto px-3 sm:px-4 lg:px-8">
         {/* Top Bar */}
         <div className="flex items-center justify-between py-3 sm:py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 sm:space-x-3">
-            <h1 className="text-2xl sm:text-3xl font-light bg-gradient-warm bg-clip-text text-transparent whitespace-nowrap tracking-wide">
-              Canymix
+            <h1 className="text-2xl sm:text-3xl font-serif font-light text-[#8b7355] whitespace-nowrap tracking-widest">
+              Wax & Whim
             </h1>
           </Link>
 

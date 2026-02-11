@@ -1,5 +1,5 @@
 import Header from '@/components/Header';
-import Hero from '@/components/Hero';
+import DiamondGridHero from '@/components/DiamondGridHero';
 import FeaturedProducts from '@/components/FeaturedProducts';
 import vanillaCandle from '@/assets/candle-vanilla.jpg';
 import lavenderCandle from '@/assets/candle-lavender.jpg';
@@ -48,7 +48,7 @@ const Home = () => {
       </div>
       
       <main>
-        <Hero />
+        <DiamondGridHero />
         <FeaturedProducts />
       </main>
     </div>
